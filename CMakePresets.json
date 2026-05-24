@@ -1,0 +1,29 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "rpi4-aarch64-debug",
+      "displayName": "RPi4 aarch64 GCC Debug",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/rpi4-aarch64-debug",
+      "toolchainFile": "${sourceDir}/cmake/aarch64-rpi4-linux-gnu.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "environment": {
+        "PATH": "/home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/bin:$penv{PATH}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "rpi4-aarch64-debug",
+      "configurePreset": "rpi4-aarch64-debug"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Configure (RPi4)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "rpi4-aarch64-debug"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Build (RPi4)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "rpi4-aarch64-debug"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Rebuild (RPi4)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "rpi4-aarch64-debug",
+                "--clean-first"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Copy executable (RPi4)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "ssh RPi4 \"sudo pkill -x gdbserver >/dev/null 2>&1 || true; sudo pkill -x webrelais >/dev/null 2>&1 || true; chmod u+w ~/webrelais 2>/dev/null || true; rm -f ~/webrelais; mkdir -p ~/lib; rm -f ~/lib/libpigpio.so ~/lib/libpigpio.so.1\" && scp ${workspaceFolder}/build/rpi4-aarch64-debug/webrelais rpi4@RPi4:~/webrelais && scp ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio-install/lib/libpigpio.so ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio-install/lib/libpigpio.so.1 rpi4@RPi4:~/lib/"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Run executable (RPi4 over SSH)",
+            "type": "shell",
+            "command": "bash",
+            "isBackground": true,
+            "args": [
+                "-lc",
+                "ssh -t RPi4 \"sudo pkill -x pigpiod >/dev/null 2>&1 || true; sudo rm -f /var/run/pigpio.pid >/dev/null 2>&1 || true; sudo env LD_LIBRARY_PATH=/home/rpi4/lib:\\$LD_LIBRARY_PATH ~/webrelais\""
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Deploy + Run (RPi4 over SSH)",
+            "type": "shell",
+            "command": "bash",
+            "isBackground": true,
+            "args": [
+                "-lc",
+                "ssh -t RPi4 \"sudo pkill -x pigpiod >/dev/null 2>&1 || true; sudo rm -f /var/run/pigpio.pid >/dev/null 2>&1 || true; sudo env LD_LIBRARY_PATH=/home/rpi4/lib:\\$LD_LIBRARY_PATH ~/webrelais\""
+            ],
+            "dependsOn": [
+                "Build (RPi4)",
+                "Copy executable (RPi4)"
+            ],
+            "dependsOrder": "sequence",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Copy gdbserver (RPi4)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "ssh RPi4 \"chmod u+w ~/gdbserver 2>/dev/null || true; rm -f ~/gdbserver\" && scp /home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/debug-root/usr/bin/gdbserver rpi4@RPi4:~/gdbserver"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Start gdbserver (RPi4)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/start-rpi4-gdbserver.sh"
+            ],
+            "dependsOn": [
+                "Build (RPi4)",
+                "Copy executable (RPi4)",
+                "Copy gdbserver (RPi4)"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "Start gdbserver (RPi4 fast)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/start-rpi4-gdbserver.sh"
+            ],
+            "dependsOn": [
+                "Copy gdbserver (RPi4)"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            // pigpio wird jetzt automatisch als Third-Party-Dependency
+            // beim CMake Build heruntergeladen und gebaut (kein sudo nötig).
+            // Dieser Task löscht nur den pigpio-Download-Cache.
+            "label": "CMake: Clean pigpio cache",
+            "type": "shell",
+            "command": "rm -rf ${workspaceFolder}/build/third_party/pigpio ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio-install",
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

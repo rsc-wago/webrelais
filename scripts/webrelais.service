@@ -1,0 +1,20 @@
+[Unit]
+Description=webrelais GPIO service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/rpi4
+Environment=LD_LIBRARY_PATH=/home/rpi4/lib
+ExecStartPre=/bin/sh -c '/usr/bin/pkill -x pigpiod >/dev/null 2>&1 || true'
+ExecStartPre=/bin/sh -c '/usr/bin/rm -f /var/run/pigpio.pid >/dev/null 2>&1 || true'
+ExecStart=/home/rpi4/webrelais
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGINT
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

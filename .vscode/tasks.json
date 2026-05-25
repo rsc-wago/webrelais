@@ -92,6 +92,21 @@
             "problemMatcher": []
         },
         {
+            "label": "Install autostart (RPi4)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/install-rpi4-autostart.sh"
+            ],
+            "dependsOn": [
+                "Build (RPi4)",
+                "Copy executable (RPi4)"
+            ],
+            "dependsOrder": "sequence",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
             "label": "Copy gdbserver (RPi4)",
             "type": "shell",
             "command": "bash",

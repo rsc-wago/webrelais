@@ -62,6 +62,43 @@ sudo ./build/webrelais
 
 ---
 
+## Autostart auf Raspberry Pi (systemd)
+
+Die App kann als `systemd`-Service beim Booten automatisch gestartet werden.
+
+### Variante 1: VS Code Task (empfohlen)
+
+- Task ausführen: `Install autostart (RPi4)`
+- Der Task baut die App, kopiert Binary + Libraries und installiert dann den Service.
+
+### Variante 2: Manuell per Skript
+
+```bash
+bash scripts/install-rpi4-autostart.sh
+```
+
+Optional mit anderem Host/User:
+
+```bash
+bash scripts/install-rpi4-autostart.sh <ssh-host> <ssh-user>
+```
+
+### Service verwalten (auf dem Pi)
+
+```bash
+sudo systemctl status webrelais.service
+sudo systemctl restart webrelais.service
+sudo journalctl -u webrelais.service -f
+```
+
+Autostart deaktivieren:
+
+```bash
+sudo systemctl disable --now webrelais.service
+```
+
+---
+
 ## Befehle
 
 ```

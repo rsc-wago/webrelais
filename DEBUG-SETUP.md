@@ -10,8 +10,8 @@ Aktueller Stand: Raspberry Pi OS 64-bit (`arm64` / `aarch64`) auf dem Pi.
 - Sysroot vorhanden: `~/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/sysroot`
 
 ### Pi (RPi4)
-- SSH erreichbar über Alias `RPi4` (oder per IP)
-- Schreibrechte im Home-Verzeichnis (`/home/rpi4`)
+- SSH erreichbar über Hostname `wago` (IP: 172.29.233.1)
+- Schreibrechte im Home-Verzeichnis (`/home/wago`)
 
 Hinweis: `gdbserver` wird aus der Toolchain auf den Pi kopiert. Eine Installation via `apt` ist nicht zwingend nötig.
 
@@ -28,9 +28,9 @@ Hinweis: `gdbserver` wird aus der Toolchain auf den Pi kopiert. Eine Installatio
    - Task **Copy executable (RPi4)** kopiert `build/hello` nach `~/hello`
    - Task **Copy gdbserver (RPi4)** kopiert `gdbserver` nach `~/gdbserver`
    - Script `scripts/start-rpi4-gdbserver.sh` startet auf dem Pi:
-     - `gdbserver --once 0.0.0.0:1234 /home/rpi4/hello`
+     - `gdbserver --once 0.0.0.0:1234 /home/wago/hello`
 
-4. GDB verbindet sich mit `RPi4:1234` und hält bei `main` an (`stopAtEntry: true`).
+4. GDB verbindet sich mit `wago:1234` und hält bei `main` an (`stopAtEntry: true`).
 
 ## Wichtige Debug-Details
 
@@ -39,9 +39,9 @@ Hinweis: `gdbserver` wird aus der Toolchain auf den Pi kopiert. Eine Installatio
 
 ## Fehlerbehebung
 
-### `unknown host RPi4`
+### `unknown host wago`
 - SSH-Config prüfen: `cat ~/.ssh/config`
-- Alternativ direkt mit IP testen: `ssh rpi4@<ip-des-pi>`
+- Alternativ direkt mit IP testen: `ssh wago@172.29.233.1`
 
 ### `scp: Permission denied` beim Kopieren von `hello` oder `gdbserver`
 - Altes Ziel-File kann schreibgeschützt sein.
@@ -51,15 +51,15 @@ Hinweis: `gdbserver` wird aus der Toolchain auf den Pi kopiert. Eine Installatio
 - Prüfen, ob `set sysroot` in `launch.json` gesetzt ist.
 - Ohne Sysroot lädt GDB Bibliotheken über das Netzwerk vom Pi.
 
-### `unable to connect to RPi4:1234`
+### `unable to connect to wago:1234`
 - Prüfen, ob `Start gdbserver (RPi4)` erfolgreich war.
 - Prozessstatus prüfen:
   ```bash
-  ssh RPi4 "pgrep -x gdbserver && echo OK || echo NOT_RUNNING"
+  ssh wago "pgrep -x gdbserver && echo OK || echo NOT_RUNNING"
   ```
 
 ### Host-Key-Fehler nach Neuinstallation des Pi
 ```bash
-ssh-keygen -R RPi4
-ssh-keyscan -H RPi4 >> ~/.ssh/known_hosts
+ssh-keygen -R wago
+ssh-keyscan -H wago >> ~/.ssh/known_hosts
 ```

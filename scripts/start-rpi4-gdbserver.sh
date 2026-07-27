@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REMOTE="RPi4"
-REMOTE_PROGRAM="/home/rpi4/webrelais"
-REMOTE_GDBSERVER="/home/rpi4/gdbserver"
-REMOTE_LIB_DIR="/home/rpi4/lib"
+REMOTE="wago"
+REMOTE_PROGRAM="/home/wago/webrelais"
+REMOTE_GDBSERVER="/home/wago/gdbserver"
+REMOTE_LIB_DIR="/home/wago/lib"
 PORT="1234"
 PID_FILE="/tmp/rpi4-gdbserver-ssh.pid"
 LOG_FILE="/tmp/rpi4-gdbserver-ssh.log"

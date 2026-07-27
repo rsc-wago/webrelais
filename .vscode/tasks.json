@@ -59,7 +59,7 @@
             "command": "bash",
             "args": [
                 "-lc",
-                "ssh RPi4 \"sudo pkill -x gdbserver >/dev/null 2>&1 || true; sudo pkill -x webrelais >/dev/null 2>&1 || true; chmod u+w ~/webrelais 2>/dev/null || true; rm -f ~/webrelais; mkdir -p ~/lib; rm -f ~/lib/libpigpio.so ~/lib/libpigpio.so.1 ~/lib/libstdc++.so.6 ~/lib/libgcc_s.so.1\" && scp ${workspaceFolder}/build/rpi4-aarch64-debug/webrelais rpi4@RPi4:~/webrelais && scp ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio-install/lib/libpigpio.so ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio-install/lib/libpigpio.so.1 rpi4@RPi4:~/lib/ && scp /home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/sysroot/lib/libstdc++.so.6 /home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/sysroot/lib/libgcc_s.so.1 rpi4@RPi4:~/lib/"
+                "ssh wago \"sudo pkill -x gdbserver >/dev/null 2>&1 || true; sudo pkill -x webrelais >/dev/null 2>&1 || true; chmod u+w ~/webrelais 2>/dev/null || true; rm -f ~/webrelais; mkdir -p ~/lib; rm -f ~/lib/libpigpio.so ~/lib/libpigpio.so.1 ~/lib/libstdc++.so.6 ~/lib/libgcc_s.so.1\" && scp ${workspaceFolder}/build/rpi4-aarch64-debug/webrelais wago@wago:~/webrelais && scp ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio-install/lib/libpigpio.so ${workspaceFolder}/build/rpi4-aarch64-debug/third_party/pigpio-install/lib/libpigpio.so.1 wago@wago:~/lib/ && scp /home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/sysroot/lib/libstdc++.so.6 /home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/sysroot/lib/libgcc_s.so.1 wago@wago:~/lib/"
             ],
             "problemMatcher": []
         },
@@ -70,7 +70,7 @@
             "isBackground": true,
             "args": [
                 "-lc",
-                "ssh -t RPi4 \"sudo pkill -x pigpiod >/dev/null 2>&1 || true; sudo rm -f /var/run/pigpio.pid >/dev/null 2>&1 || true; sudo env LD_LIBRARY_PATH=/home/rpi4/lib:\\$LD_LIBRARY_PATH ~/webrelais\""
+                "ssh -t wago \"sudo pkill -x pigpiod >/dev/null 2>&1 || true; sudo rm -f /var/run/pigpio.pid >/dev/null 2>&1 || true; sudo env LD_LIBRARY_PATH=/home/wago/lib:\\$LD_LIBRARY_PATH ~/webrelais\""
             ],
             "problemMatcher": []
         },
@@ -81,7 +81,7 @@
             "isBackground": true,
             "args": [
                 "-lc",
-                "ssh -t RPi4 \"sudo pkill -x pigpiod >/dev/null 2>&1 || true; sudo rm -f /var/run/pigpio.pid >/dev/null 2>&1 || true; sudo env LD_LIBRARY_PATH=/home/rpi4/lib:\\$LD_LIBRARY_PATH ~/webrelais\""
+                "ssh -t wago \"sudo pkill -x pigpiod >/dev/null 2>&1 || true; sudo rm -f /var/run/pigpio.pid >/dev/null 2>&1 || true; sudo env LD_LIBRARY_PATH=/home/wago/lib:\\$LD_LIBRARY_PATH ~/webrelais\""
             ],
             "dependsOn": [
                 "Build (RPi4)",
@@ -112,7 +112,7 @@
             "command": "bash",
             "args": [
                 "-lc",
-                "ssh RPi4 \"chmod u+w ~/gdbserver 2>/dev/null || true; rm -f ~/gdbserver\" && scp /home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/debug-root/usr/bin/gdbserver rpi4@RPi4:~/gdbserver"
+                "ssh wago \"chmod u+w ~/gdbserver 2>/dev/null || true; rm -f ~/gdbserver\" && scp /home/user/toolchain/rpi/x-tools/aarch64-rpi3-linux-gnu/aarch64-rpi3-linux-gnu/debug-root/usr/bin/gdbserver wago@wago:~/gdbserver"
             ],
             "problemMatcher": []
         },

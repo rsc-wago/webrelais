@@ -6,7 +6,7 @@
  *
  * Build:  cmake --build build/
  * Run:    sudo ./build/webrelais [--port 8080]
- * Open:   http://<rpi4-ip>:8080
+ * Open:   http://172.29.233.1:8080
  */
 
 #include "gpio_controller.h"

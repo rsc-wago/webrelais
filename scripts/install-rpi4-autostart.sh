@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REMOTE_HOST="${1:-RPi4}"
-REMOTE_USER="${2:-rpi4}"
+REMOTE_HOST="${1:-wago}"
+REMOTE_USER="${2:-wago}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVICE_FILE="${SCRIPT_DIR}/webrelais.service"

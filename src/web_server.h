@@ -14,7 +14,7 @@ static const char *HTML_PAGE = R"html(<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RPi4 GPIO Controller</title>
+<title>WAGO GPIO Controller</title>
 <style>
   :root {
     --bg:      #0f172a;

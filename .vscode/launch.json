@@ -17,7 +17,7 @@
             //           "miDebuggerPath": "/usr/bin/gdb",
             "miDebuggerPath": "/usr/bin/gdb-multiarch",
             "miDebuggerArgs": "--nx --quiet -iex \"set debuginfod enabled off\" -iex \"set pagination off\" -iex \"set confirm off\"",
-            "miDebuggerServerAddress": "RPi4:1234",
+            "miDebuggerServerAddress": "wago:1234",
             "launchCompleteCommand": "None",
             "setupCommands": [
                 {
@@ -73,7 +73,7 @@
             "MIMode": "gdb",
             "miDebuggerPath": "/usr/bin/gdb-multiarch",
             "miDebuggerArgs": "--nx --quiet -iex \"set debuginfod enabled off\" -iex \"set pagination off\" -iex \"set confirm off\"",
-            "miDebuggerServerAddress": "RPi4:1234",
+            "miDebuggerServerAddress": "wago:1234",
             "launchCompleteCommand": "None",
             "setupCommands": [
                 {
